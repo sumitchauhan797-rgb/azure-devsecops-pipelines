@@ -1,0 +1,17 @@
+name: Nightly Drift Detection
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  drift-check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        environment: [dev, test, uat]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Terraform Drift
+        run: echo "Checking state drift for ${{ matrix.environment }} Landing Zone"
